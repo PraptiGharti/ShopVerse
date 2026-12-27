@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Customers | ShopVerse</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-dashboard">
+
+<div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-brand">
+            <span class="admin-brand-icon">S</span>
+            <span>ShopVerse</span>
+        </div>
+
+        <nav class="admin-nav">
+
+            <a href="{{ url_for('admin.dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('admin.manage_products') }}">
+                Manage Products
+            </a>
+
+            <a href="{{ url_for('admin.manage_orders') }}">
+                Manage Orders
+            </a>
+
+            <a href="{{ url_for('admin.manage_customers') }}" class="active">
+                Manage Customers
+            </a>
+            <a href="{{ url_for('admin.revenue_details') }}">
+                <span>▥</span> Revenue Analytics
+            </a>
+
+            <div class="sidebar-divider"></div>
+
+            <a href="{{ url_for('product.home') }}">
+                Visit Store
+            </a>
+
+        </nav>
+
+        <div class="admin-sidebar-footer">
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <h2>Manage Customers</h2>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <span>{{ session.get('user_name', 'Admin') }}</span>
+            </div>
+        </header>
+
+        <section class="admin-content">
+
+            <div class="products-heading">
+                <div>
+                    <h1>Registered Customers</h1>
+                    <p>View and monitor your ShopVerse customers.</p>
+                </div>
+            </div>
+
+            {% if customers %}
+
+            <div class="admin-customers-table-wrapper">
+
+                <table class="admin-customers-table">
+
+                    <thead>
+                        <tr>
+                            <th>Customer ID</th>
+                            <th>Customer Name</th>
+                            <th>Email Address</th>
+                            <th>Phone</th>
+                            <th>Total Orders</th>
+                            <th>Joined Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for customer in customers %}
+
+                        <tr>
+
+                            <td>#{{ customer.user_id }}</td>
+
+                            <td>
+                                <strong>{{ customer.full_name }}</strong>
+                            </td>
+
+                            <td>{{ customer.email }}</td>
+
+                            <td>
+                                {{ customer.phone or 'Not provided' }}
+                            </td>
+
+                            <td>
+                                <span class="customer-order-count">
+                                    {{ customer.total_orders }}
+                                </span>
+                            </td>
+
+                            <td>{{ customer.created_at }}</td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="admin-empty-state">
+                <h3>No Customers Found</h3>
+                <p>Registered customers will appear here.</p>
+            </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

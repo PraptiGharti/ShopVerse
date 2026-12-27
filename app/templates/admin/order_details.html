@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Details | ShopVerse</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-dashboard">
+
+<div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-brand">
+            <span class="admin-brand-icon">S</span>
+            <span>ShopVerse</span>
+        </div>
+
+        <nav class="admin-nav">
+
+            <a href="{{ url_for('admin.dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('admin.manage_products') }}">
+                Manage Products
+            </a>
+
+            <a href="{{ url_for('admin.manage_orders') }}" class="active">
+                Manage Orders
+            </a>
+
+            <a href="{{ url_for('admin.manage_customers') }}">
+                <span>♙</span> Manage Customers
+            </a>
+
+            <a href="{{ url_for('admin.revenue_details') }}">
+               <span>▥</span> Revenue Analytics
+            </a>
+
+            <div class="sidebar-divider"></div>
+
+            <a href="{{ url_for('product.home') }}">
+                Visit Store
+            </a>
+
+        </nav>
+
+        <div class="admin-sidebar-footer">
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <h2>Order Details</h2>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <span>{{ session.get('user_name', 'Admin') }}</span>
+            </div>
+        </header>
+
+        <section class="admin-content">
+
+            <div class="products-heading">
+
+                <div>
+                    <h1>Order #{{ order.order_id }}</h1>
+                    <p>Complete information about this customer order.</p>
+                </div>
+
+                <a href="{{ url_for('admin.manage_orders') }}"
+                   class="order-back-button">
+                    Back to Orders
+                </a>
+
+            </div>
+
+            <!-- Order Information -->
+            <div class="order-details-grid">
+
+                <div class="order-info-card">
+                    <h3>Customer Information</h3>
+
+                    <p><strong>Name:</strong> {{ order.full_name }}</p>
+                    <p><strong>Email:</strong> {{ order.email }}</p>
+                    <p><strong>Phone:</strong> {{ order.phone }}</p>
+                </div>
+
+                <div class="order-info-card">
+                    <h3>Delivery Information</h3>
+
+                    <p>{{ order.delivery_address }}</p>
+                </div>
+
+                <div class="order-info-card">
+                    <h3>Order Information</h3>
+
+                    <p><strong>Order ID:</strong> #{{ order.order_id }}</p>
+                    <p><strong>Date:</strong> {{ order.created_at }}</p>
+                    <p><strong>Payment:</strong> {{ order.payment_method }}</p>
+                    <p><strong>Status:</strong> {{ order.order_status }}</p>
+                </div>
+
+            </div>
+
+            <!-- Ordered Products -->
+            <div class="order-products-section">
+
+                <h2>Products Ordered</h2>
+
+                <div class="admin-orders-table-wrapper">
+
+                    <table class="admin-orders-table">
+
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Product Name</th>
+                                <th>Unit Price</th>
+                                <th>Quantity</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in items %}
+
+                            <tr>
+
+                                <td>
+                                    {% if item.image_url %}
+                                        <img src="{{ item.image_url }}"
+                                             alt="{{ item.product_name }}"
+                                             class="order-product-image">
+                                    {% else %}
+                                        No Image
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {{ item.product_name }}
+                                </td>
+
+                                <td>
+                                    NPR {{ item.unit_price }}
+                                </td>
+
+                                <td>
+                                    {{ item.quantity }}
+                                </td>
+
+                                <td class="order-total">
+                                    NPR {{ item.unit_price * item.quantity }}
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="order-grand-total">
+                    <span>Total Amount</span>
+                    <strong>NPR {{ order.total_amount }}</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Orders | ShopVerse</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-dashboard">
+
+<div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-brand">
+            <span class="admin-brand-icon">S</span>
+            <span>ShopVerse</span>
+        </div>
+
+        <nav class="admin-nav">
+            <a href="{{ url_for('admin.dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('admin.manage_products') }}">
+                Manage Products
+            </a>
+
+            <a href="{{ url_for('admin.manage_orders') }}" class="active">
+                Manage Orders
+            </a>
+
+            <a href="{{ url_for('admin.manage_customers') }}">
+                <span>♙</span> Manage Customers
+            </a>
+
+            <a href="{{ url_for('admin.revenue_details') }}">
+                <span>▥</span> Revenue Analytics
+            </a>
+
+            <div class="sidebar-divider"></div>
+
+            <a href="{{ url_for('product.home') }}">
+                Visit Store
+            </a>
+        </nav>
+
+        <div class="admin-sidebar-footer">
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <h2>Manage Orders</h2>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <span>{{ session.get('user_name', 'Admin') }}</span>
+            </div>
+        </header>
+
+        <section class="admin-content">
+
+            <div class="products-heading">
+                <div>
+                    <h1>Customer Orders</h1>
+                    <p>View and monitor all customer orders.</p>
+                </div>
+            </div>
+
+            {% if orders %}
+
+            <div class="admin-orders-table-wrapper">
+
+                <table class="admin-orders-table">
+
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Contact</th>
+                            <th>Total</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td>#{{ order.order_id }}</td>
+
+                            <td>
+                                <strong>{{ order.full_name }}</strong>
+                                <small>{{ order.email }}</small>
+                            </td>
+
+                            <td>{{ order.phone }}</td>
+
+                            <td class="order-total">
+                                NPR {{ order.total_amount }}
+                            </td>
+
+                            <td>{{ order.payment_method }}</td>
+
+                            
+                               <td>
+                                   <form action="{{ url_for('admin.update_order_status', order_id=order.order_id) }}"
+                                    method="POST"
+                                    class="order-status-form">
+
+                                    <select name="order_status" class="order-status-select">
+
+                                      <option value="Pending"
+                                         {% if order.order_status == 'Pending' %}selected{% endif %}>
+                                         Pending
+                                      </option>
+
+                                      <option value="Processing"
+                                         {% if order.order_status == 'Processing' %}selected{% endif %}>
+                                         Processing
+                                      </option>
+
+                                      <option value="Shipped"
+                                        {% if order.order_status == 'Shipped' %}selected{% endif %}>
+                                        Shipped
+                                      </option>
+
+                                      <option value="Delivered"
+                                        {% if order.order_status == 'Delivered' %}selected{% endif %}>
+                                        Delivered
+                                      </option>
+
+                                      <option value="Cancelled"
+                                        {% if order.order_status == 'Cancelled' %}selected{% endif %}>
+                                        Cancelled
+                                      </option>
+
+                                    </select>
+
+                                    <button type="submit" class="order-update-button">
+                                       Update
+                                    </button>
+
+                                </form>
+                            </td>
+
+                            <td>{{ order.created_at }}</td>
+                            <td>
+                               <a href="{{ url_for('admin.order_details', order_id=order.order_id) }}"
+                                   class="order-view-button">
+                                   View Details
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="admin-empty-state">
+                <h3>No Orders Yet</h3>
+                <p>Customer orders will appear here after they place an order.</p>
+            </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

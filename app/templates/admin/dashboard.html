@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | ShopVerse</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-dashboard">
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+
+            <div class="admin-brand">
+                <h2>ShopVerse</h2>
+                <span>ADMIN PANEL</span>
+            </div>
+
+            <nav class="admin-nav">
+
+                <a href="{{ url_for('admin.dashboard') }}"
+                   class="active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="{{ url_for('admin.manage_products') }}">
+                    <span>▣</span> Manage Products
+                </a>
+
+                <a href="{{ url_for('admin.manage_orders') }}">
+                    <span>▤</span> Manage Orders
+                </a>
+
+                <a href="{{ url_for('admin.manage_customers') }}">
+                    Manage Customers
+                </a>
+                <a href="{{ url_for('admin.revenue_details') }}">
+                    <span>▥</span> Revenue Analytics
+                </a>
+
+                <div class="sidebar-divider"></div>
+
+                <a href="{{ url_for('product.home') }}">
+                    <span>⌂</span> Visit Store
+                </a>
+
+                <a href="{{ url_for('auth.logout') }}">
+                    <span>↪</span> Logout
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <p>ShopVerse Management</p>
+                <small>Admin Workspace</small>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="admin-main">
+
+            <!-- Top Header -->
+            <header class="admin-topbar">
+
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Manage your online store</p>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="admin-avatar">A</div>
+
+                    <div>
+                        <strong>{{ session.get('user_name') }}</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard Content -->
+            <section class="admin-content">
+
+                <div class="admin-welcome">
+
+                    <div>
+                        <h1>Welcome back, {{ session.get('user_name') }}!</h1>
+
+                        <p>
+                            Here's your ShopVerse administration
+                            workspace. Manage products and customer orders
+                            from one place.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Dashboard Statistics -->
+                <div class="admin-stats-grid">
+
+                    <a href="{{ url_for('admin.manage_products') }}"
+                       class="admin-stat-card">
+                        <div class="admin-stat-icon">▣</div>
+                        <h3>Total Products</h3>
+                        <p>{{ total_products }}</p>
+                    </a>
+
+                    <a href="{{ url_for('admin.manage_customers') }}"
+                        class="admin-stat-card">
+                         <div class="admin-stat-icon">♙</div>
+                         <h3>Total Customers</h3>
+                         <p>{{ total_customers }}</p>
+                    </a>
+
+                    <a href="{{ url_for('admin.manage_orders') }}"
+                        class="admin-stat-card">
+                         <div class="admin-stat-icon">▤</div>
+                         <h3>Total Orders</h3>
+                         <p>{{ total_orders }}</p>
+                    </a>
+
+                    <a href="{{ url_for('admin.revenue_details') }}"
+                        class="admin-stat-card">
+                        <div class="admin-stat-icon">💰</div>
+                        <h3>Total Revenue</h3>
+                        <p>NPR {{ "%.2f"|format(total_revenue|float) }}</p>
+                    </a>
+
+                </div>
+
+                <!-- Management Cards -->
+                <h2 class="admin-section-title">
+                    Store Management
+                </h2>
+
+                <div class="admin-management-grid">
+
+                    <a href="{{ url_for('admin.manage_products') }}"
+                       class="admin-management-card">
+
+                        <div class="admin-card-icon">▣</div>
+
+                        <h3>Manage Products</h3>
+
+                        <p>
+                            Add new products, update product details,
+                            manage prices and stock.
+                        </p>
+
+                        <span>Manage Products →</span>
+
+                    </a>
+
+
+                    <a href="{{ url_for('admin.manage_orders') }}"
+                       class="admin-management-card">
+
+                        <div class="admin-card-icon">▤</div>
+
+                        <h3>Manage Orders</h3>
+
+                        <p>
+                            View customer orders, check delivery details
+                            and manage order information.
+                        </p>
+
+                        <span>View Orders →</span>
+
+                    </a>
+
+
+                    <a href="{{ url_for('admin.manage_customers') }}"
+                       class="admin-management-card">
+                       
+
+                        <div class="admin-card-icon">♙</div>
+
+                        <h3>Manage Customers</h3>
+
+                        <p>
+                            View and manage customer information.
+                        </p>
+
+                        <span>View Customers →</span>
+
+                    </a>
+
+                </div>
+
+                <!-- Low Stock Products -->
+                <div class="admin-low-stock-section">
+
+                   <div class="admin-low-stock-heading">
+                      <div>
+                          <h2>Low Stock Alerts</h2>
+                          <p>Products that need restocking (5 or fewer items).</p>
+                      </div>
+
+                      <a href="{{ url_for('admin.manage_products') }}">
+                          Manage Products →
+                      </a>
+                    </div>
+
+                    {% if low_stock_products %}
+
+                       <div class="admin-low-stock-list">
+
+                           {% for product in low_stock_products %}
+
+                              <div class="admin-low-stock-item">
+
+                                 <div>
+                                    <strong>{{ product.product_name }}</strong>
+                                    <small>Product ID: #{{ product.product_id }}</small>
+                                 </div>
+
+                                 <span class="low-stock-count">
+                                    {{ product.stock }} left
+                                 </span>
+
+                              </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                       <div class="admin-stock-success">
+                          <span>✓</span>
+                          <p>All products have sufficient stock!</p>
+                       </div>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Pending Orders -->
+                <div class="admin-pending-orders-section">
+
+                   <div class="admin-pending-orders-heading">
+                      <div>
+                          <h2>Pending Orders</h2>
+                          <p>Latest orders waiting for processing.</p>
+                      </div>
+
+                      <a href="{{ url_for('admin.manage_orders') }}">
+                          View All Orders →
+                      </a>
+                   </div>
+
+                   {% if pending_orders %}
+
+                       <div class="admin-pending-orders-list">
+
+                          {% for order in pending_orders %}
+
+                             <div class="admin-pending-order-item">
+
+                                <div>
+                                   <strong>Order #{{ order.order_id }}</strong>
+                                   <small>{{ order.full_name }}</small>
+                                </div>
+
+                                <div class="pending-order-right">
+                                   <strong>
+                                       NPR {{ "%.2f"|format(order.total_amount|float) }}
+                                   </strong>
+
+                                   <span>Pending</span>
+                                </div>
+
+                            </div>
+
+                          {% endfor %}
+
+                       </div>
+
+                    {% else %}
+
+                       <div class="admin-no-pending-orders">
+                          <span>✓</span>
+                          <p>No pending orders. You're all caught up!</p>
+                      </div>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Recent Orders -->
+                <div class="admin-recent-orders-section">
+
+                    <div class="admin-recent-orders-heading">
+                       <div>
+                           <h2>Recent Orders</h2>
+                           <p>Latest five orders placed in your store.</p>
+                       </div>
+
+                       <a href="{{ url_for('admin.manage_orders') }}">
+                          View All Orders →
+                       </a>
+                    </div>
+
+                    {% if recent_orders %}
+
+                        <div class="admin-recent-orders-table-wrapper">
+
+                          <table class="admin-recent-orders-table">
+
+                            <thead>
+                               <tr>
+                                  <th>Order ID</th>
+                                  <th>Customer</th>
+                                  <th>Amount</th>
+                                  <th>Status</th>
+                                  <th>Date</th>
+                              </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for order in recent_orders %}
+
+                                  <tr>
+                                    <td>#{{ order.order_id }}</td>
+
+                                    <td>{{ order.full_name }}</td>
+
+                                    <td>
+                                      NPR {{ "%.2f"|format(order.total_amount|float) }}
+                                    </td>
+
+                                    <td>
+                                        <span class="recent-order-status status-{{ order.order_status|lower }}">
+                                           {{ order.order_status }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                      {{ order.created_at.strftime('%d %b %Y') }}
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+              <div class="admin-recent-orders-empty">
+                 No orders have been placed yet.
+              </div>
+
+            {% endif %}
+
+         </div>
+
+
+                <!-- Quick Access -->
+                <div class="admin-quick-section">
+
+                    <h2>Quick Access</h2>
+
+                    <p>
+                        Need to check your store as a customer?
+                    </p>
+
+                    <a href="{{ url_for('product.home') }}"
+                       class="admin-store-button">
+                        Visit ShopVerse Store →
+                    </a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart | ShopVerse</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-card">
+
+            <h1>My Shopping Cart</h1>
+            <p>Review the products you've selected.</p>
+
+            {% if cart_items %}
+
+                {% for item in cart_items %}
+
+                    <div class="cart-item">
+
+                         {% if item.image_url %}
+                             <img src="{{ item.image_url }}"
+                                  alt="{{ item.product_name }}"
+                                  class="cart-product-image">
+                         {% else %}
+                             <div class="no-image">No Image</div>
+                         {% endif %}
+
+                    <div class="cart-product-info">
+
+                         <h3>{{ item.product_name }}</h3>
+
+                         <p>Price: NPR {{ item.price }}</p>
+
+                         
+                        <div class="quantity-controls">
+
+                           <span>Quantity:</span>
+
+                           <form action="{{ url_for('cart.update_cart', cart_item_id=item.cart_item_id) }}"
+                              method="POST">
+
+                              <input type="hidden"
+                                  name="quantity"
+                                  value="{{ item.quantity - 1 }}">
+
+                              <button type="submit"
+                                  {% if item.quantity <= 1 %}disabled{% endif %}>
+            −
+                              </button>
+
+                            </form>
+
+                            <strong>{{ item.quantity }}</strong>
+
+                            <form action="{{ url_for('cart.update_cart', cart_item_id=item.cart_item_id) }}"
+                                method="POST">
+
+                                <input type="hidden"
+                                    name="quantity"
+                                    value="{{ item.quantity + 1 }}">
+
+                                <button type="submit">+</button>
+
+                            </form>
+
+                        </div>
+
+                        <form action="{{ url_for('cart.remove_cart', cart_item_id=item.cart_item_id) }}"
+                            method="POST">
+
+                           <button type="submit" class="remove-cart">
+                              Remove
+                           </button>
+
+                        </form>
+
+
+                         <p>
+                            Subtotal:
+                            NPR {{ item.price * item.quantity }}
+                         </p>
+
+                    </div>
+
+                </div>
+
+                    <hr>
+
+                {% endfor %}
+
+                <h3>Total: NPR {{ total }}</h3>
+
+            {% else %}
+
+                <p>Your cart is currently empty.</p>
+
+            {% endif %}
+
+            <a href="{{ url_for('product.home') }}">
+                <button type="button">Continue Shopping</button>
+                <a href="{{ url_for('cart.checkout') }}">
+                   <button type="button">Proceed to Checkout</button>
+                </a>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

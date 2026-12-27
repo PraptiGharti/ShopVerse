@@ -1,0 +1,331 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Revenue Analytics | ShopVerse</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-dashboard">
+
+<div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-brand">
+            <h2>ShopVerse</h2>
+            <span>ADMIN PANEL</span>
+        </div>
+
+        <nav class="admin-nav">
+
+            <a href="{{ url_for('admin.dashboard') }}">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('admin.manage_products') }}">
+                <span>▣</span> Manage Products
+            </a>
+
+            <a href="{{ url_for('admin.manage_orders') }}">
+                <span>▤</span> Manage Orders
+            </a>
+
+            <a href="{{ url_for('admin.manage_customers') }}">
+                Manage Customers
+            </a>
+
+            <a href="{{ url_for('admin.revenue_details') }}"
+               class="active">
+                💰 Revenue Analytics
+            </a>
+
+            <div class="sidebar-divider"></div>
+
+            <a href="{{ url_for('product.home') }}">
+                <span>⌂</span> Visit Store
+            </a>
+
+            <a href="{{ url_for('auth.logout') }}">
+                <span>↪</span> Logout
+            </a>
+
+        </nav>
+
+        <div class="admin-sidebar-footer">
+            <p>ShopVerse Management</p>
+            <small>Admin Workspace</small>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+
+            <div>
+                <h2>Revenue Analytics</h2>
+                <p>Monitor your store's financial performance</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+
+                <div>
+                    <strong>{{ session.get('user_name') }}</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <section class="admin-content">
+
+            <!-- Page Heading -->
+            <div class="revenue-page-heading">
+                <div>
+                    <h1>Revenue Overview</h1>
+                    <p>Track sales and understand your store performance.</p>
+                </div>
+            </div>
+
+
+            <!-- Main Revenue Card -->
+            <div class="revenue-main-card">
+
+                <div>
+                    <span>Total Revenue</span>
+
+                    <h2>
+                        NPR {{ "%.2f"|format(total_revenue|float) }}
+                    </h2>
+
+                    <p>Revenue excluding cancelled orders</p>
+                </div>
+
+                <div class="revenue-main-icon">₹</div>
+
+            </div>
+
+
+            <!-- Revenue Statistics -->
+            <div class="revenue-stats-grid">
+
+                <div class="revenue-stat-card">
+                    <div class="revenue-stat-top">
+                        <span>Today's Revenue</span>
+                        <span class="revenue-small-icon">◷</span>
+                    </div>
+
+                    <h3>
+                        NPR {{ "%.2f"|format(revenue_summary.daily_revenue|float) }}
+                    </h3>
+
+                    <small>Today's non-cancelled order revenue</small>
+                </div>
+
+
+                <div class="revenue-stat-card">
+                    <div class="revenue-stat-top">
+                        <span>This Week</span>
+                        <span class="revenue-small-icon">▤</span>
+                    </div>
+
+                    <h3>
+                        NPR {{ "%.2f"|format(revenue_summary.weekly_revenue|float) }}
+                    </h3>
+
+                    <small>Current week's revenue</small>
+                </div>
+
+
+                <div class="revenue-stat-card">
+                    <div class="revenue-stat-top">
+                        <span>This Month</span>
+                        <span class="revenue-small-icon">▦</span>
+                    </div>
+
+                    <h3>
+                        NPR {{ "%.2f"|format(revenue_summary.monthly_revenue|float) }}
+                    </h3>
+
+                    <small>Current month's revenue</small>
+                </div>
+
+
+                <div class="revenue-stat-card">
+                    <div class="revenue-stat-top">
+                        <span>Average Order Value</span>
+                        <span class="revenue-small-icon">↗</span>
+                    </div>
+
+                    <h3>
+                        NPR {{ "%.2f"|format(revenue_summary.average_order_value|float) }}
+                    </h3>
+
+                    <small>Average per non-cancelled order</small>
+                </div>
+
+            </div>
+
+
+            <!-- Revenue Chart -->
+            <div class="revenue-chart-section">
+
+                <div class="revenue-section-heading">
+                    <div>
+                        <h2>Revenue Trend</h2>
+                        <p>Daily revenue over the last seven days</p>
+                    </div>
+                </div>
+
+                <div class="revenue-chart">
+
+                    {% for day in revenue_trend %}
+
+                    <div class="revenue-chart-column">
+
+                        <div class="revenue-chart-value">
+                            NPR {{ "%.0f"|format(day.daily_revenue|float) }}
+                        </div>
+
+                        <div class="revenue-chart-bar"
+                             data-revenue="{{ day.daily_revenue }}">
+                        </div>
+
+                        <small>
+                            {{ day.revenue_date.strftime('%a') }}
+                        </small>
+
+                    </div>
+
+                    {% else %}
+
+                    <p class="revenue-empty">
+                        No revenue activity during the last seven days.
+                    </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- Transactions -->
+            <div class="revenue-transactions-section">
+
+                <div class="revenue-section-heading">
+                    <div>
+                        <h2>Recent Transactions</h2>
+                        <p>Latest non-cancelled orders</p>
+                    </div>
+
+                    <a href="{{ url_for('admin.manage_orders') }}">
+                        View All Orders →
+                    </a>
+                </div>
+
+
+                <div class="admin-orders-table-wrapper">
+
+                    <table class="admin-orders-table">
+
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Payment</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for order in revenue_orders[:10] %}
+
+                            <tr>
+                                <td>#{{ order.order_id }}</td>
+
+                                <td>{{ order.full_name }}</td>
+
+                                <td class="order-total">
+                                    NPR {{ "%.2f"|format(order.total_amount|float) }}
+                                </td>
+
+                                <td>{{ order.payment_method }}</td>
+
+                                <td>
+                                    <span class="order-status">
+                                        {{ order.order_status }}
+                                    </span>
+                                </td>
+
+                                <td>{{ order.created_at }}</td>
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="6" style="text-align:center;">
+                                    No transactions available.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <div class="revenue-back-section">
+                <a href="{{ url_for('admin.dashboard') }}"
+                   class="order-back-button">
+                    ← Back to Dashboard
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+<script>
+    const revenueBars = document.querySelectorAll(".revenue-chart-bar");
+
+    const revenueValues = Array.from(revenueBars).map(bar => {
+        return Number(bar.dataset.revenue) || 0;
+    });
+
+    const maxRevenue = Math.max(...revenueValues, 1);
+
+    revenueBars.forEach(bar => {
+        const revenue = Number(bar.dataset.revenue) || 0;
+
+        const height = Math.max(
+            4,
+            (revenue / maxRevenue) * 150
+        );
+
+        bar.style.setProperty("--bar-height", `${height}px`);
+    });
+</script>
+</body>
+</html>
+```

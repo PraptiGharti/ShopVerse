@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopVerse | Shop Smart. Live Better.</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="{{ url_for('static', filename='js/home.js') }}"
+            defer></script>
+</head>
+
+<body>
+
+    <!-- Top announcement -->
+    <div class="top-bar">
+        <div>🚚 Free Delivery on orders above NPR 3000!</div>
+        <div class="top-links">
+            <a href="#">Track Order</a>
+            <a href="#">Help</a>
+            <a href="#">Sell on ShopVerse</a>
+        </div>
+    </div>
+
+    <!-- Main header -->
+    <header class="main-header">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">S</span>
+            <span>Shop<span>Verse</span>
+                <small>Shop Smart. Live Better.</small>
+            </span>
+        </a>
+
+        <form class="search-box" id="searchForm">
+            <input type="text" id="searchInput"
+                   placeholder="Search for products...">
+            <button type="submit">⌕</button>
+        </form>
+
+        <div class="header-actions">
+            {% if session.get('user_id') %}
+
+               <span>Welcome, {{ session.get('user_name') }}</span>
+               <a href="{{ url_for('auth.account') }}">My Account</a>
+               <a href="{{ url_for('auth.logout') }}">Logout</a>
+
+            {% else %}
+
+               <a href="{{ url_for('auth.login') }}">Login</a>
+               <a href="{{ url_for('auth.register') }}">Sign Up</a>
+
+            {% endif %}
+
+            <a href="{{ url_for('cart.view_cart') }}" class="cart-link">
+               🛒 Cart <span id="cartCount">{{ cart_count }}</span>
+            </a>
+        </div>
+
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#">☰ All Categories</a>
+        <a href="#" class="active">Home</a>
+        <a href="#deals">Deals</a>
+        <a href="#products">New Arrivals</a>
+        <a href="#products">Best Sellers</a>
+        <a href="#categories">Electronics</a>
+        <a href="#categories">Fashion</a>
+        <a href="#categories">Home & Living</a>
+        <a href="#categories">Beauty</a>
+    </nav>
+
+    <main class="container">
+
+        <!-- Hero section -->
+        <section class="hero-layout">
+
+            
+            <aside class="category-sidebar" id="categories">
+
+              <h3>Shop by Category</h3>
+
+              <a href="#products" class="category-link active"
+                 data-category="all">✦ All Products</a>
+
+              <a href="#products" class="category-link"
+                 data-category="electronics">💻 Electronics</a>
+
+              <a href="#products" class="category-link"
+                 data-category="fashion">👕 Fashion & Clothing</a>
+
+              <a href="#products" class="category-link"
+                 data-category="home">🏠 Home & Living</a>
+
+              <a href="#products" class="category-link"
+                 data-category="beauty">🌸 Beauty & Health</a>
+
+              <a href="#products" class="category-link"
+                 data-category="sports">⚽ Sports & Outdoors</a>
+
+              <a href="#products" class="category-link"
+                 data-category="toys">🎮 Toys & Games</a>
+
+              <a href="#products" class="category-link"
+                 data-category="groceries">🛒 Groceries</a>
+
+              <a href="#products" class="category-link"
+                 data-category="books">📚 Books & Stationery</a>
+
+            </aside>
+
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <p class="hero-label">THE BIGGEST SHOPPING EVENT</p>
+                    <h1>Big Savings,<br>
+                        <span>Bigger Smiles!</span>
+                    </h1>
+                    <h2>Up to <strong>70% OFF</strong></h2>
+                    <a href="#deals" class="shop-button">
+                        Shop Now →
+                    </a>
+                </div>
+
+                <div class="hero-decoration">
+                    🛍️
+                </div>
+
+                <div class="hero-circle"></div>
+            </div>
+
+        </section>
+
+        <!-- Services -->
+        <section class="services">
+
+            <div class="service-item">
+                <span>🚚</span>
+                <div>
+                    <strong>Free Delivery</strong>
+                    <small>On orders above NPR 3000</small>
+                </div>
+            </div>
+
+            <div class="service-item">
+                <span>🛡️</span>
+                <div>
+                    <strong>Secure Shopping</strong>
+                    <small>Safe and secure checkout</small>
+                </div>
+            </div>
+
+            <div class="service-item">
+                <span>🎧</span>
+                <div>
+                    <strong>24/7 Support</strong>
+                    <small>We're here to help</small>
+                </div>
+            </div>
+
+            <div class="service-item">
+                <span>↩️</span>
+                <div>
+                    <strong>Easy Returns</strong>
+                    <small>Within 7 days</small>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Best deals -->
+        <section class="product-section" id="deals">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Best Deals</h2>
+                    <p>Great products. Amazing prices.</p>
+                </div>
+                <a href="#products">View All →</a>
+            </div>
+
+            <div class="product-grid" id="products">
+
+                
+               {% for product in products %}
+
+                 <article class="product-card"
+                    data-name="{{ product.product_name }}"
+                    data-category="{% if product.category_name == 'Sports & Outdoors' %}sports{% elif product.category_name == 'Fashion' %}fashion{% else %}{{ product.category_name|lower }}{% endif %}">
+
+                    {% if product.image_url %}
+                      <img src="{{ product.image_url }}"
+                         alt="{{ product.product_name }}">
+                    {% else %}
+                       <div class="no-image">No Image</div>
+                    {% endif %}
+
+                    <div class="product-info">
+                        <h3>{{ product.product_name }}</h3>
+
+                        <p class="price">
+                           NPR {{ product.price }}
+                        </p>
+
+                        {% if product.stock > 0 %}
+
+                           {% if product.stock <= 5 %}
+                               <p class="stock-status low-stock">
+                                  Only {{ product.stock }} left!
+                               </p>
+                        {% else %}
+                            <p class="stock-status in-stock">
+                                In Stock
+                            </p>
+                        {% endif %}
+
+                        <form action="{{ url_for('cart.add_to_cart', product_id=product.product_id) }}"
+                           method="POST">
+
+                           <button class="add-cart" type="submit">
+                              Add to Cart
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <p class="stock-status out-of-stock">
+                           Out of Stock
+                        </p>
+
+                        <button class="add-cart" type="button" disabled>
+                           Out of Stock
+                        </button>
+
+                    {% endif %}
+                    </div>
+
+                </article>
+
+            {% else %}
+
+               <p>No products available right now.</p>
+
+            {% endfor %}
+
+        </div>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <h2>ShopVerse</h2>
+        <p>Shop Smart. Live Better.</p>
+        <p>© 2026 ShopVerse. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

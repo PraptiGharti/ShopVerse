@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Account | ShopVerse</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-card">
+
+            <h1>My Account</h1>
+            <p>Manage your ShopVerse account information.</p>
+
+            <div class="account-details">
+
+                <p><strong>Full Name:</strong> {{ user.full_name }}</p>
+
+                <p><strong>Email:</strong> {{ user.email }}</p>
+
+                <p><strong>Phone:</strong>
+                    {{ user.phone or "Not provided" }}
+                </p>
+
+                <p><strong>Account Type:</strong> {{ user.role|title }}</p>
+
+            </div>
+            <section class="order-history">
+
+                <h2>My Orders</h2>
+
+                {% if orders %}
+
+                   {% for order in orders %}
+
+                      <div class="order-card">
+
+                         <h3>Order #{{ order.order_id }}</h3>
+
+                         <p>
+                            <strong>Total:</strong>
+                            NPR {{ "%.2f"|format(order.total_amount) }}
+                         </p>
+
+                         <p>
+                           <strong>Payment:</strong>
+                           {{ order.payment_method }}
+                         </p>
+
+                         <p>
+                           <strong>Status:</strong>
+                           {{ order.order_status }}
+                         </p>
+
+                         <p>
+                           <strong>Order Date:</strong>
+                           {{ order.created_at }}
+                         </p>
+                         <a href="{{ url_for('auth.order_details', order_id=order.order_id) }}">
+                            <button type="button">View Details</button>
+                         </a>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>You haven't placed any orders yet.</p>
+
+            {% endif %}
+
+        </section>
+
+            <a href="{{ url_for('product.home') }}">
+                <button type="button">Back to Home</button>
+            </a>
+
+            <p>
+                <a href="{{ url_for('auth.logout') }}">Logout</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
