@@ -17,3 +17,5 @@ class Config:
         "MYSQL_DATABASE",
         "shopverse"
     )
+
+    KINZO_URL = os.getenv("KINZO_URL", "")

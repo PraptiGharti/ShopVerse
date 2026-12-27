@@ -1,0 +1,265 @@
+
+/* ================================
+   KINZO CHATBOT WIDGET
+================================ */
+
+.kinzo-widget {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 9999;
+    font-family: inherit;
+}
+
+/* Floating Button */
+
+.kinzo-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 21px;
+    background: #344C3E;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+    transition: 0.25s ease;
+}
+
+.kinzo-toggle:hover {
+    background: #82977B;
+    transform: translateY(-3px);
+}
+
+.kinzo-toggle-icon {
+    font-size: 20px;
+}
+
+/* Chat Panel */
+
+.kinzo-panel {
+    position: absolute;
+    bottom: 75px;
+    right: 0;
+    width: 370px;
+    height: 520px;
+    max-height: calc(100vh - 110px);
+    background: #FFFFFF;
+    border: 1px solid #E5DED1;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.kinzo-panel[hidden] {
+    display: none !important;
+}
+
+/* Header */
+
+.kinzo-header {
+    background: #344C3E;
+    color: #FFFFFF;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.kinzo-header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.kinzo-avatar {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #82977B;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.kinzo-header h2 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.kinzo-header p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #D9E3D6;
+}
+
+.kinzo-header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.kinzo-header-actions button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Messages */
+
+.kinzo-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: #F5F1E8;
+}
+
+.kinzo-message {
+    display: flex;
+}
+
+.kinzo-message.user {
+    justify-content: flex-end;
+}
+
+.kinzo-bubble {
+    max-width: 85%;
+    padding: 12px 15px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.kinzo-message.assistant .kinzo-bubble {
+    background: #FFFFFF;
+    color: #29382F;
+    border: 1px solid #E5DED1;
+    border-bottom-left-radius: 4px;
+}
+
+.kinzo-message.user .kinzo-bubble {
+    background: #344C3E;
+    color: #FFFFFF;
+    border-bottom-right-radius: 4px;
+}
+
+/* Message Form */
+
+.kinzo-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px;
+    background: #FFFFFF;
+    border-top: 1px solid #E5DED1;
+}
+
+.kinzo-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #E5DED1;
+    border-radius: 22px;
+    outline: none;
+    font-size: 13px;
+}
+
+.kinzo-form input:focus {
+    border-color: #82977B;
+}
+
+.kinzo-form button {
+    padding: 11px 17px;
+    background: #344C3E;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 22px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.kinzo-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.kinzo-footer {
+    margin: 0;
+    padding: 7px;
+    background: #FFFFFF;
+    color: #858B7E;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+
+    .kinzo-widget {
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .kinzo-panel {
+        position: fixed;
+        right: 10px;
+        bottom: 80px;
+        width: calc(100vw - 20px);
+        height: min(520px, calc(100dvh - 100px));
+        max-height: none;
+    }
+
+    .kinzo-toggle {
+        padding: 12px 17px;
+    }
+}
+/* KINZO Embedded Chatbot */
+
+.kinzo-iframe-container {
+    flex: 1;
+    min-height: 0;
+    background: #FFFFFF;
+    overflow: hidden;
+}
+
+.kinzo-iframe-container iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: none;
+}
+
+.kinzo-not-connected {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+    background: #F5F1E8;
+    color: #344C3E;
+}
+
+.kinzo-not-connected p {
+    color: #858B7E;
+    font-size: 13px;
+    line-height: 1.6;
+}

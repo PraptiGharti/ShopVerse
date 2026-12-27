@@ -1,5 +1,5 @@
 
-from flask import Blueprint, render_template, session
+from flask import Blueprint, render_template, session, current_app
 from app.models.product_model import ProductModel
 from app.models.cart_model import CartModel
 
@@ -18,7 +18,18 @@ def home():
         )
 
     return render_template(
-        "home.html",
-        products=products,
-        cart_count=cart_count
+    "home.html",
+    products=products,
+    cart_count=cart_count,
+    kinzo_url=current_app.config.get("KINZO_URL", "")
+)
+
+@product_bp.route("/kinzo")
+def kinzo():
+
+    kinzo_url = current_app.config.get("KINZO_URL", "")
+
+    return render_template(
+        "kinzo.html",
+        kinzo_url=kinzo_url
     )

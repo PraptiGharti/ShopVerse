@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KINZO AI | ShopVerse</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .kinzo-page {
+            min-height: 80vh;
+            padding: 30px;
+            background: #F5F1E8;
+        }
+
+        .kinzo-page-header {
+            max-width: 1200px;
+            margin: 0 auto 20px;
+        }
+
+        .kinzo-page-header h1 {
+            color: #344C3E;
+            margin-bottom: 8px;
+        }
+
+        .kinzo-frame-container {
+            max-width: 1200px;
+            height: 750px;
+            margin: auto;
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #E5DED1;
+        }
+
+        .kinzo-frame-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .kinzo-unavailable {
+            max-width: 1200px;
+            margin: auto;
+            padding: 60px 20px;
+            text-align: center;
+            background: white;
+            border-radius: 14px;
+            color: #344C3E;
+        }
+
+        @media (max-width: 600px) {
+            .kinzo-page {
+                padding: 15px;
+            }
+
+            .kinzo-frame-container {
+                height: 75vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="kinzo-page">
+
+        <div class="kinzo-page-header">
+            <h1>Meet KINZO AI</h1>
+            <p>Your personal AI shopping assistant at ShopVerse.</p>
+            <a href="{{ url_for('product.home') }}">
+                ← Back to ShopVerse
+            </a>
+        </div>
+
+        {% if kinzo_url %}
+
+            <div class="kinzo-frame-container">
+                <iframe
+                    src="{{ kinzo_url }}"
+                    title="KINZO AI Shopping Assistant"
+                    allow="microphone">
+                </iframe>
+            </div>
+
+        {% else %}
+
+            <div class="kinzo-unavailable">
+                <h2>KINZO AI</h2>
+                <p>
+                    The KINZO chatbot URL has not been connected yet.
+                    It will appear here once the website URL is added.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

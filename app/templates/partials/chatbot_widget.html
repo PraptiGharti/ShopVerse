@@ -1,0 +1,59 @@
+
+<div id="kinzo-widget" class="kinzo-widget">
+
+    <!-- Floating Button -->
+    <button
+        id="kinzo-toggle"
+        class="kinzo-toggle"
+        type="button">
+        💬 Ask KINZO
+    </button>
+
+    <!-- Floating Chat Panel -->
+    <section id="kinzo-panel" class="kinzo-panel" hidden>
+
+        <header class="kinzo-header">
+
+            <div class="kinzo-header-info">
+                <div class="kinzo-avatar">K</div>
+                <div>
+                    <h2>KINZO AI</h2>
+                    <p>Your AI Shopping Assistant</p>
+                </div>
+            </div>
+
+            <button
+                id="kinzo-close"
+                type="button"
+                aria-label="Close KINZO">
+                ×
+            </button>
+
+        </header>
+
+        {% if kinzo_url %}
+
+            <div class="kinzo-iframe-container">
+                <iframe
+                    src="{{ kinzo_url }}"
+                    title="KINZO AI Shopping Assistant"
+                    loading="lazy"
+                    allow="microphone">
+                </iframe>
+            </div>
+
+        {% else %}
+
+            <div class="kinzo-not-connected">
+                <h3>KINZO AI</h3>
+                <p>
+                    Your AI shopping assistant will appear here
+                    once its website URL is connected.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
